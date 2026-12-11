@@ -1,6 +1,7 @@
 # MKР №1
 
 **Виконав: Бабіченко Артем РБ-61**
+**Варіант 1(1 за списком)**
 
 # Завдання №1
 <img width="1093" height="877" alt="image" src="https://github.com/user-attachments/assets/6cfe3851-0d3e-4a55-b8b9-d110ae37a7be" />
