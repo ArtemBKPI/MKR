@@ -388,7 +388,7 @@ AF10<sub>16</sub> = 127420<sub>8</sub>
     return 0;
     }
 
- **1)В цій частині коду ініціалізується генератор випадкових чисел та створюються три змінні типу (unsigned int) зі значеннями в діапазоні від 1 до 20:** 
+ **1)В цій частині коду ініціалізується генератор випадкових чисел та створюються три змінні типу (unsigned int) зі значеннями  1 до 20:** 
 
     // Оголошення та генерація трьох змінних у діапазоні 1...20
     unsigned int a = rand() % 20 + 1;
@@ -412,20 +412,78 @@ AF10<sub>16</sub> = 127420<sub>8</sub>
 <img width="476" height="96" alt="image" src="https://github.com/user-attachments/assets/33f1ed91-ec77-4619-8115-b7355276d065" />
 
 
+# Завдання №12
+
+<img width="1039" height="285" alt="image" src="https://github.com/user-attachments/assets/10acfabf-6ee0-453f-806e-595d0502b7b9" />
+
+**Код програми**
+
+    #include <stdio.h>
+    #include <math.h>
+
+    // Функція для обчислення значення за заданою умовою
+    double calculate(int x) {
+    if (x > 0) {
+        return sqrt((double)x); // Приведення типу для збереження дробової частини
+    } else if (x < 0) {
+        return (double)(x * x);
+    } else {
+        return -1.0;
+    }
+    }
+
+    int main() {
+    int x;
+    printf("Vvedit cile cislo x: ");
+    if (scanf("%d", &x) != 1) {
+        printf("Pomilka: vvedeno nekorektne znacenna.\n");
+        return 1;
+    }
+
+    // Виклик функції та виведення результату
+    double result = calculate(x);
+    printf("Resultat: %.4lf\n", result);
+
+    return 0;
+    }
 
 
+**1)В цій частині коду описується функція (calculate), яка приймає ціле число x та повертає результат типу double** 
+
+    double calculate(int x) {
+    if (x > 0) {
+        return sqrt((double)x); // Приведення типу для збереження дробової частини
+    } else if (x < 0) {
+        return (double)(x * x);
+    } else {
+        return -1.0;
+    }
+    }
 
 
+**2)В цій частині коду в (main) зчитується значення змінної x з клавіатури**
+
+     int main() {
+    int x;
+    printf("Vvedit cile cislo x: ");
+    if (scanf("%d", &x) != 1) {
+        printf("Pomilka: vvedeno nekorektne znacenna.\n");
+        return 1;
+    }
+
+**3)В цій частині коду викликається створена функція та виводиться отриманий результат:**
+
+    // Виклик функції та виведення результату
+    double result = calculate(x);
+    printf("Resultat: %.4lf\n", result);
+
+    return 0;
+    }
 
 
+**Результат виконання роботи**
 
-
-
-
-
-
-
-
+<img width="498" height="126" alt="image" src="https://github.com/user-attachments/assets/5dc67815-c3a3-4be8-8169-0562327acb02" />
 
 
 
