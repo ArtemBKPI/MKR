@@ -204,6 +204,218 @@ AF10<sub>16</sub> = 1010 1111 0001 0000<sub>2</sub>
 
 AF10<sub>16</sub> = 127420<sub>8</sub>
 
+# Завдання №8
+<img width="1054" height="193" alt="image" src="https://github.com/user-attachments/assets/c682a1bc-b06d-43e4-b47d-624cfbbefacb" />
+
+**1) Визначення біта знаку(S)**
+
+Оскільки число \[-12.78125\]⁠ є від'ємним, біт знаку 1:
+
+**2) Ціла частина (12<sub>10</sub>)**
+
+12 = 8 + 4 = 1 * 2<sup>3</sup> + 1 * 2<sup>2</sup> + 0 * 2<sup>1</sup> + 0 * 2<sup>0</sup> = 1100<sub>2</sub>
+
+0.78125 * 2 = 1.5625 -> 1\
+0.5625 * 2 = 1.125 -> 1\
+0.125 * 2 = 0.25 -> 0\
+0.25 * 2 = 0.5 -> 0\
+0.5 * 2 = 1.0 -> 1
+
+Разом: 12.78125<sub>10</sub> = 1100.11001<sub>2</sub>
+
+**3) Нормалізація числа**
+
+1100.11001<sub>2</sub> = 1.10011001<sub>2</sub> * 2<sup>3</sup>
+
+**4) 8-Біт(E)**
+
+3 + 127 = 130<sub>10</sub> = 128 + 2 = 10000010<sub>2</sub>
+
+**5) 23-Біт(M)**
+
+10011001000000000000000<sub>2</sub>
+
+**6) Об'єднання частин ( S E M ) та переведення в шістнадцятковий код**
+
+1 10000010 10011001000000000000000
+
+Переведення у шістнадцятковий код:
+
+1100 = C\
+0001 = 1\
+0100 = 4\
+1100 = C\
+1000 = 8\
+0000 = 0\
+0000 = 0\
+0000 = 0
+
+**Результат виконання роботи**
+
+Двійковий код: 11000001010011001000000000000000
+
+Шістнадцятковий код: C14C8000
+
+
+# Завдання №9
+<img width="678" height="65" alt="image" src="https://github.com/user-attachments/assets/c884ce46-b340-4979-a24d-4f319b73720d" />
+
+**Результат виконання роботи**
+
+Заголовочні файли (header files, розширенням .h .hpp) використовуються для оголошення інтерфейсу коду (функцій, класів, структур, змінних та констант) і його спільного використання між різними файлами програми без дублювання реалізації.
+
+
+
+# Завдання №10
+<img width="1022" height="133" alt="image" src="https://github.com/user-attachments/assets/a883eba4-697f-4169-bab2-c8c51ceb36c6" />
+
+ **Код програми**  
+    
+    #include <stdio.h>
+    #include <stdlib.h>
+
+    int main() {
+    int n;
+    printf("Vvedit rozmir masivu: ");
+    if (scanf("%d", &n) != 1 || n <= 0) {
+        printf("Pomilka: rozmir masivu maje buty cilim dodatnim cislom.\n");
+        return 1;
+    }
+
+    // Виділення пам'яті для динамічного масиву типу float
+    float *arr = (float *)malloc(n * sizeof(float));
+    if (arr == NULL) {
+        printf("Pomilka vidilenna pamati.\n");
+        return 1;
+    }
+
+    // Введення елементів масиву з клавіатури
+    printf("Vvedit %d elementiv masivu:\n", n);
+    for (int i = 0; i < n; i++) {
+        printf("arr[%d] = ", i);
+        scanf("%f", &arr[i]);
+    }
+
+    // Обчислення суми елементів із непарними індексами (1, 3, 5...)
+    float sum = 0.0f;
+    for (int i = 1; i < n; i += 2) {
+        sum += arr[i];
+    }
+
+    // Виведення результату
+    printf("\nSuma elementiv masivu iz neparnimi indexami: %.2f\n", sum);
+
+    // Звільнення виділеної пам'яті
+    free(arr);
+
+    return 0;
+    }
+
+
+ **1)В цій частині зчитується необхідний розмір масиву з консолі та виділяється під нього динамічна пам'ять** 
+
+
+      int n;
+    printf("Vvedit rozmir masivu: ");
+    if (scanf("%d", &n) != 1 || n <= 0) {
+        printf("Pomilka: rozmir masivu maje buty cilim dodatnim cislom.\n");
+        return 1;
+    }
+
+    // Виділення пам'яті для динамічного масиву типу float
+    float *arr = (float *)malloc(n * sizeof(float));
+    if (arr == NULL) {
+        printf("Pomilka vidilenna pamati.\n");
+        return 1;
+
+**2)В цій частині коду зчитуються елементи масиву, обчислюється сума елементів із непарними індексами** 
+
+      // Введення елементів масиву з клавіатури
+    printf("Vvedit %d elementiv masivu:\n", n);
+    for (int i = 0; i < n; i++) {
+        printf("arr[%d] = ", i);
+        scanf("%f", &arr[i]);
+    }
+
+    // Обчислення суми елементів із непарними індексами (1, 3, 5...)
+    float sum = 0.0f;
+    for (int i = 1; i < n; i += 2) {
+        sum += arr[i];
+    }
+
+**3)В цій частині коду зчитуються виконується виведення результату та звільненя пам'яті** 
+
+    // Виведення результату
+    printf("\nSuma elementiv masivu iz neparnimi indexami: %.2f\n", sum);
+
+    // Звільнення виділеної пам'яті
+    free(arr);
+
+    return 0;
+    }
+
+**Результат виконання роботи**
+
+<img width="449" height="205" alt="image" src="https://github.com/user-attachments/assets/b6e2c444-f9fe-48d0-a6ae-9d356ec675d6" />
+
+
+# Завдання №11
+
+<img width="1058" height="88" alt="image" src="https://github.com/user-attachments/assets/17407ed0-061e-4df7-9a7d-e1846da814eb" />
+
+**Код програми**
+
+    #include <stdio.h>
+    #include <stdlib.h>
+    #include <time.h>
+
+    int main() {
+    // Ініціалізація генератора випадкових чисел
+    srand((unsigned int)time(NULL));
+
+    // Оголошення та генерація трьох змінних у діапазоні 1...20
+    unsigned int a = rand() % 20 + 1;
+    unsigned int b = rand() % 20 + 1;
+    unsigned int c = rand() % 20 + 1;
+
+    // Обчислення добутку трьох змінних
+    unsigned int product = a * b * c;
+
+    // Виведення згенерованих значень та результату
+    printf("Zgenerovani cisla: a = %u, b = %u, c = %u\n", a, b, c);
+    printf("Dobutok troh zminnih: %u\n", product);
+
+    return 0;
+    }
+
+ **1)В цій частині коду ініціалізується генератор випадкових чисел та створюються три змінні типу (unsigned int) зі значеннями в діапазоні від 1 до 20:** 
+
+    // Оголошення та генерація трьох змінних у діапазоні 1...20
+    unsigned int a = rand() % 20 + 1;
+    unsigned int b = rand() % 20 + 1;
+    unsigned int c = rand() % 20 + 1;
+
+ **2)В цій частині коду обчислюється добуток згенерованих змінних та виводиться результат у консоль:** 
+
+    // Обчислення добутку трьох змінних
+    unsigned int product = a * b * c;
+
+    // Виведення згенерованих значень та результату
+    printf("Zgenerovani cisla: a = %u, b = %u, c = %u\n", a, b, c);
+    printf("Dobutok troh zminnih: %u\n", product);
+
+    return 0;
+    }
+       
+**Результат виконання роботи**
+
+<img width="476" height="96" alt="image" src="https://github.com/user-attachments/assets/33f1ed91-ec77-4619-8115-b7355276d065" />
+
+
+
+
+
+
 
 
 
